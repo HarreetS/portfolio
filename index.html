@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harreet Sahota Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, cozy, easy to scan; the work leads
+   IDEA a gentle 8-bit landscape and small pixel sprites, everything else clean and quiet
+   PICTURE pixel landscape band in the hero; one sprite per project; simple charts from real study data
+   COLOUR baby pink ground, day blue sky, grass and forest greens; ink dark green-grey; same world at night
+   TYPE Nunito only, for every word; pixels live in drawings, never in text
+   LAYOUT hero with scene; 3 column project grid; each case study = title + summary, then approach/findings beside one chart; stacks under 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4f3,#161b19);
+--card:light-dark(#ffffff,#1f2623);
+--ink:light-dark(#26302b,#eef2ee);
+--soft:light-dark(#56635c,#b9c6be);
+--line:light-dark(#eadcdb,#2f3a35);
+--pink:light-dark(#f2d0d5,#6f4851);
+--pinkdeep:light-dark(#c47f8d,#e3a7b2);
+--sky:light-dark(#d3e6f1,#1f2b40);
+--sky2:light-dark(#e8f2f7,#2a3850);
+--blue:light-dark(#7ea8c4,#8fb6d4);
+--grass:light-dark(#a3c595,#3f5c45);
+--forest:light-dark(#5c8465,#6f9a78);
+--deep:light-dark(#3e5f49,#22362b);
+--cloud:light-dark(#ffffff,#3b4a63);
+--sun:light-dark(#f6e2a6,#e9edf5);
+--tint-g:light-dark(#edf4ea,#212e27);
+--tint-b:light-dark(#e9f1f6,#1e2833);
+--tint-p:light-dark(#fbeaec,#2c2226);
+--star:light-dark(#ffffff,#f3efd6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(40px,6.5vw,60px);line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.12;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,18px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,18px)}
+nav .logo{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .logo svg{width:18px;height:16px}
+nav a.l{text-decoration:none;font-weight:700;font-size:15px;padding:8px 0;border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l:focus-visible{border-color:var(--pinkdeep);outline:none}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky) 35%,var(--sky2))}
+.skyart{position:absolute;top:clamp(20px,4vw,56px);right:max(4vw,12px);width:clamp(140px,24vw,330px);height:auto;z-index:1;pointer-events:none}
+.hero .top{padding:clamp(40px,6vw,76px) max(5vw,18px) 0;position:relative;z-index:2}
+.hero p.lede{font-size:19px;margin:16px 0 0;max-width:50ch}
+.hero .meta{font-size:15px;font-weight:700;margin:16px 0 0;color:var(--soft)}
+.scene{display:block;width:100%;height:clamp(200px,30vw,360px);margin-top:-10px;position:relative;z-index:1}
+@media(min-width:900px){.scene{margin-top:-120px}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;font-weight:800;font-size:16px;text-decoration:none;padding:11px 20px;min-height:44px;border:2px solid var(--ink);background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn.alt{background:var(--card)}
+.btn:hover,.btn:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);outline:none}
+.ground{background:var(--deep);height:10px}
+.head{margin-bottom:28px}
+.head p{color:var(--soft);margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;text-decoration:none;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--pinkdeep);outline:none}
+.card svg{width:38px;height:38px}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.kind{font-size:14px;font-weight:700;color:var(--soft)}
+.case+.case{border-top:1px solid var(--line)}
+.chead{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.chead svg{width:44px;height:44px;flex:none}
+.summary{font-size:18px;color:var(--soft);margin-bottom:34px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.list{list-style:none;padding:0;margin:0 0 26px}
+.list li{position:relative;padding-left:22px;margin-bottom:10px}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--grass)}
+.list.pk li::before{background:var(--pinkdeep)}
+.list b{font-weight:800}
+.chart{background:var(--tint-g);border-radius:6px;padding:22px}
+.chart h4{font-size:18px;line-height:1.3;margin-bottom:4px}
+.chart .sub{font-size:14px;color:var(--soft);margin:0 0 18px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:16px;background:color-mix(in srgb,var(--card) 70%,transparent);position:relative}
+.bar .fl{display:block;height:100%;background:var(--forest)}
+.bar .fl.hi{background:var(--pinkdeep)}
+.bar .v{font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.legend{font-size:14px;color:var(--soft);margin:14px 0 0}
+.legend i{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin:0 5px 0 0}
+.legend i+span{margin-right:14px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,22px);gap:6px;align-items:center;font-size:14px}
+.pgrid .h{text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.pgrid .c{width:22px;height:22px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.pgrid .c.on{background:var(--blue)}
+.pgrid .grp{grid-column:1/-1;font-weight:800;margin-top:10px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,64px));gap:6px;align-items:center;font-size:14px;max-width:420px}
+.dgrid .h{text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.dgrid .c{height:34px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.dgrid .c.d{background:var(--blue)}
+.dgrid .c.p{background:var(--forest)}
+.dgrid .c.hi{background:var(--pinkdeep)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:420px}
+.groups>div{font-size:13px;font-weight:700;color:var(--soft)}
+.groups .units{grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:6px 0 0}
+.groups .units i.on{background:var(--forest)}
+.units{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;max-width:380px;margin:0 0 6px}
+.units i{aspect-ratio:1;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.units i.on{background:var(--pinkdeep)}
+.slot{border:2px dashed var(--line);border-radius:6px;display:grid;place-items:center;text-align:center;padding:28px;min-height:240px;color:var(--soft);font-size:15px}
+.slot svg{width:40px;height:40px;margin:0 auto 8px;display:block;opacity:.7}
+.quote{font-size:18px;font-weight:700;margin:0 0 26px;padding-left:16px;border-left:3px solid var(--pinkdeep)}
+.quote span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.about{background:var(--tint-g)}
+.xp{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.xp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
+.xp .when{font-size:14px;font-weight:700;white-space:nowrap;color:var(--soft)}
+.xp .d{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.momorow{display:flex;align-items:center;gap:6px;margin:6px 0 22px;max-width:460px}
+.momo{margin:0;flex:0 0 min(220px,55%)}
+.deco{position:relative;flex:1;aspect-ratio:1;max-width:220px}
+.deco svg{position:absolute;height:auto;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(2px 3px 2px rgba(20,30,25,.28))}
+.deco .d2{border-radius:4px}
+.deco .d1{width:19%;top:8%;left:20%;transform:rotate(-12deg)}
+.deco .d2{width:35%;top:36%;left:52%;transform:rotate(9deg)}
+.deco .d3{width:21%;top:54%;left:16%;transform:rotate(-10deg)}
+.deco .d4{width:9%;top:14%;left:70%;transform:rotate(16deg)}
+.momo img{display:block;width:100%;height:auto;border-radius:10px;border:3px solid var(--card);box-shadow:3px 3px 0 var(--pinkdeep)}
+.momo figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skills span{font-size:14px;font-weight:700;padding:4px 12px;background:var(--card);border-radius:20px}
+footer{background:var(--deep);color:#f1f5f1}
+footer p{color:#dbe6de}
+footer .btn{background:var(--pink);color:#26302b;border-color:#111;box-shadow:3px 3px 0 #111}
+footer .btn.alt{background:#fff}
+footer small{display:block;margin-top:30px;color:#c3d3c8;font-size:13px}
+@keyframes glim{0%,100%{opacity:.25}50%{opacity:1}}
+.star{animation:glim 4.4s ease-in-out infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(12px)}}
+.cl{animation:drift 10s steps(6) infinite alternate}
+@media(prefers-reduced-motion:reduce){.star,.cl{animation:none}.card,.btn{transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.2em minmax(0,1fr) 4em}.pgrid{grid-template-columns:minmax(0,1fr) repeat(6,18px);gap:4px}.pgrid .c{width:18px;height:18px}.xp li{grid-template-columns:minmax(0,1fr)}}
+.shot{margin:0}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);cursor:zoom-in}
+.zoom:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.shot img{display:block;width:100%;height:auto}
+.shots3 .zoom{aspect-ratio:3/4;position:relative}
+.shots3 .zoom img{height:100%;object-fit:cover;object-position:top}
+.shots3 .zoom::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,#f4f4f4)}
+.phones .zoom{aspect-ratio:371/671}
+.phones .zoom img{height:100%;object-fit:cover;object-position:top}
+.shot figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.shots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,28px);margin-top:8px;align-items:start}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.phones .zoom{border-radius:18px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(15,20,18,.86);display:none;place-items:center;padding:24px;overflow:auto;cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-width:min(1000px,100%);height:auto;border-radius:8px}
+.lb button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;font:800 16px Nunito,sans-serif;background:#fff;color:#26302b;border:0;border-radius:22px;padding:0 16px;cursor:pointer}
+@media(max-width:900px){.shots3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shots3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 8 7" shape-rendering="crispEdges" aria-hidden="true" data-sprite="heart"></svg>Harreet Sahota</a>
+    <a class="l" href="#work">Work</a>
+    <a class="l" href="#about">About</a>
+    <a class="l" href="#contact">Contact</a>
+    <a class="l" href="Harreet_Sahota_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="skyart" viewBox="0 0 100 50" shape-rendering="crispEdges" aria-hidden="true">
+    <g fill="var(--sun)"><rect x="72" y="12" width="12" height="12"/><rect x="70" y="14" width="16" height="8"/><rect x="74" y="10" width="8" height="16"/></g>
+    <g class="cl" fill="var(--cloud)"><rect x="8" y="26" width="24" height="6"/><rect x="14" y="22" width="12" height="4"/><rect x="56" y="38" width="18" height="5"/><rect x="61" y="34" width="8" height="4"/></g>
+  </svg>
+  <div class="top wrap">
+    <h1>Hi, I'm Harreet.</h1>
+    <p class="lede">I'm a UX designer and researcher with a background in psychology and human factors. I'm interested in how people think, behave, and interact with technology, and how those insights can shape more intuitive digital experiences.</p>
+    <p class="lede" style="font-size:17px;margin-top:14px;margin-bottom:0">My experience spans:</p>
+    <div class="skills" style="margin:8px 0 6px;max-width:560px"><span>User research</span><span>Interaction design</span><span>Cognitive ergonomics</span><span>Video game testing</span><span>Human computer interaction</span></div>
+    <p class="lede" style="font-size:17px;margin-top:10px">Currently pursuing my <b>M.S. in Human Factors and Ergonomics with a concentration in UX</b> at San José State University.</p>
+    <p class="meta">San Jose, CA &nbsp;·&nbsp; Graduating 2027 &nbsp;·&nbsp; Open to UX research, human factors and UX design roles</p>
+    <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn alt" href="Harreet_Sahota_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 320 96" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-label="Pixel landscape with clouds, forest hills, a cottage and a small dog" role="img">
+    <g id="stars"></g>
+    <g id="farhills" fill="var(--grass)" opacity=".55"></g>
+    <g id="trees"></g>
+    <g id="nearhill" fill="var(--grass)"></g>
+    <g id="house"></g>
+    <g id="flowers"></g>
+    <rect y="92" width="320" height="4" fill="var(--forest)"/>
+  </svg>
+  <div class="ground"></div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Projects</h2>
+      <p>Usability research, lab experiments and interaction design from my graduate program.</p>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="band case" id="expedia">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 10 7" shape-rendering="crispEdges" data-sprite="plane" aria-hidden="true"></svg><h2>Expedia vacation packages</h2></div>
+    <p class="summary">Can a student plan a full trip on a $1,500 budget using Expedia's Bundle and Save flow? A usability test with 6 participants.</p>
+    <div class="cols">
+      <div>
+        <h3>Approach</h3>
+        <ul class="list">
+          <li>One realistic scenario: a 5 day summer trip from San Jose to LA.</li>
+          <li>Four tasks: plan the trip, pick a hotel, book flights, add an activity under budget.</li>
+          <li>Think aloud sessions, time on task, errors, paths and the System Usability Scale.</li>
+        </ul>
+        <h3>Key findings</h3>
+        <ul class="list pk">
+          <li><b>No running budget.</b> People did mental math or overspent.</li>
+          <li><b>Going back erased progress.</b> Breadcrumbs looked clickable but weren't.</li>
+          <li><b>Silent feedback.</b> No confirmations, and one item vanished from a cart.</li>
+          <li><b>Too many filters.</b> 19 hotel filter categories overwhelmed people.</li>
+        </ul>
+      </div>
+      <div class="chart">
+        <h4>Usability scored 60.8, below the benchmark of 68</h4>
+        <p class="sub">SUS score per participant. The line marks 68.</p>
+        <div class="bars" id="sus"></div>
+        <p class="legend"><i style="background:var(--pinkdeep)"></i><span>below 68</span><i style="background:var(--forest)"></i><span>68 or above</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band case" id="canvas">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 10 7" shape-rendering="crispEdges" data-sprite="chat" aria-hidden="true"></svg><h2>How students use Canvas</h2></div>
+    <p class="summary">Six user interviews on how college students manage coursework in Canvas, analyzed with bottom up coding.</p>
+    <div class="cols">
+      <div>
+        <h3>Approach</h3>
+        <ul class="list">
+          <li>Consent form and an interview guide moving from warm up to real recent behavior, then challenges.</li>
+          <li>Six one on one interviews of about 30 minutes with students from several majors.</li>
+          <li>Transcribed and coded from the bottom up into one theme and three subthemes.</li>
+        </ul>
+        <h3>The theme</h3>
+        <p class="quote">Canvas is central but fragmented. The basics work, but structure, task tracking and group tools push students to other apps.</p>
+      </div>
+      <div class="chart" style="background:var(--tint-b)">
+        <h4>What each participant described</h4>
+        <p class="sub">One square per participant.</p>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band case" id="lab">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" data-sprite="watch" aria-hidden="true"></svg><h2>Choices, viewing angle and reaction time</h2></div>
+    <p class="summary">A lab experiment with 7 participants testing how the number of choices and where a signal appears affect speed and accuracy.</p>
+    <div class="cols">
+      <div>
+        <h3>Approach</h3>
+        <ul class="list">
+          <li>Simple and four choice reaction tasks at 0°, 5° and 17° from center.</li>
+          <li>Screens set to eye level, distances measured, conditions counterbalanced.</li>
+          <li>Repeated measures ANOVA and a paired t test on accuracy.</li>
+        </ul>
+        <h3>Key findings</h3>
+        <ul class="list pk">
+          <li><b>Four choices added about 259 ms</b> over one choice.</li>
+          <li><b>Far signals were slower</b> and less accurate (93.5% down to 84%).</li>
+        </ul>
+        <p>Design takeaway: keep important information near the center of view and limit choices when speed matters.</p>
+      </div>
+      <div class="chart">
+        <h4>More choices slowed everyone down</h4>
+        <p class="sub">Mean response time in milliseconds.</p>
+        <div class="bars" id="rt"></div>
+        <p class="legend"><i style="background:var(--forest)"></i><span>one choice</span><i style="background:var(--pinkdeep)"></i><span>four choices</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band case" id="productivity">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" data-sprite="mug" aria-hidden="true"></svg><h2>Setting the mood to start</h2></div>
+    <p class="summary"><b>Study design proposal.</b> An experiment I designed, but have not run, to test whether working alongside a cozy productivity game like Spirit City: Lofi Sessions, and personalizing it to your mood, helps people start tasks they dread.</p>
+    <div class="cols">
+      <div>
+        <h3>Approach</h3>
+        <ul class="list">
+          <li>A 3 × 3 × 3 mixed design: no game, default game or customized game, across low, medium and high dread tasks.</li>
+          <li>27 adults screened with the Pure Procrastination Scale and grouped into low, medium and high procrastinators.</li>
+          <li>Nine 5 minute work sessions in one visit, counterbalanced with a 9 × 9 Latin square.</li>
+          <li>The same 90 second setup in every condition, so customizing never gets extra time to settle in.</li>
+        </ul>
+        <h3>What it would measure</h3>
+        <ul class="list pk">
+          <li><b>Task initiation:</b> seconds until the first task action, coded from screen recordings.</li>
+          <li><b>Engagement and distraction:</b> time on task and time spent clicking in the game.</li>
+          <li><b>Experience and performance:</b> self rated focus and stress, plus scored task output.</li>
+        </ul>
+        <p>Hypothesis: people will start fastest with the customized game, especially on high dread tasks and among high procrastinators.</p>
+      </div>
+      <div class="chart" style="background:var(--tint-b)">
+        <h4>Nine short sessions in one visit</h4>
+        <p class="sub">Each square is one 5 minute session. Every participant does all nine.</p>
+        <div class="dgrid" id="dgrid" role="img" aria-label="Three environments by three levels of task dread, nine sessions. The customized game with a high dread task is the predicted biggest boost."></div>
+        <p class="legend"><i style="background:var(--blue)"></i><span>default game</span><i style="background:var(--forest)"></i><span>customized game</span><i style="background:var(--pinkdeep)"></i><span>predicted biggest boost</span></p>
+        <h4 style="margin-top:24px">Planned sample: 27 people in three groups</h4>
+        <p class="sub">Grouped by how much they tend to procrastinate.</p>
+        <div class="groups" id="groups" role="img" aria-label="Three groups of nine participants: low, medium and high procrastination"></div>
+        <p class="legend" style="margin-top:18px">This is a designed study. No data has been collected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band case" id="wholefoods">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" data-sprite="apple" aria-hidden="true"></svg><h2>Whole Foods app redesign</h2></div>
+    <p class="summary">A two star grocery app evaluated end to end, redesigned, then tested again. The redesign reduced errors and frustration compared to the original.</p>
+    <div class="cols">
+      <div>
+        <h3>Approach</h3>
+        <ul class="list">
+          <li>Heuristic review and comparison with Walmart, Target and Safeway.</li>
+          <li>Survey of 32 shoppers and think aloud testing with 6 participants.</li>
+          <li>Redesign, then a second round of testing on the new version.</li>
+        </ul>
+        <h3>What changed</h3>
+        <ul class="list pk">
+          <li>Fewer font styles and clearer grouping.</li>
+          <li>One clear path from deals to shopping list.</li>
+          <li>Feedback on every add and remove.</li>
+        </ul>
+      </div>
+      <div class="chart" style="background:var(--tint-p)">
+        <h4>24 of 32 shoppers had never used the app</h4>
+        <p class="sub">Survey responses, one square each.</p>
+        <div class="units" id="units" aria-label="24 of 32 squares filled"></div>
+        <h4 style="margin-top:22px">Checkout took about 3 times longer</h4>
+        <p class="sub">Average seconds per task in the original app.</p>
+        <div class="bars" id="wf"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band case" id="acme">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 10 9" shape-rendering="crispEdges" data-sprite="dash" aria-hidden="true"></svg><h2>ACME fraud detection dashboard</h2></div>
+    <p class="summary">A manager dashboard for a fraud detection call center, built in Axure with IBM Carbon, with a focus on data visualization and decision support.</p>
+    <div>
+      <div>
+        <h3>Approach</h3>
+        <ul class="list">
+          <li>Redesigned the manager view so team health and risk read at a glance.</li>
+          <li>Reworked screens based on critique before adding anything new.</li>
+          <li>Added a gamification layer that keeps manager screens focused on manager metrics.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="shots3">
+      <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge home screen"><img src="img/acme-home.webp" alt="ACME manager home: key numbers, cases per agent by queue with a forecast, a staffing alert, queue status cards and the region ranking" width="663" height="853" loading="lazy"></button><figcaption>Home: a forecast of the shift, a staffing alert with a one click fix, and the region ranking game.</figcaption></figure>
+      <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge models screen"><img src="img/acme-models.webp" alt="ACME models screen with fraud model health, false positive trend and agent flags" width="734" height="921" loading="lazy"></button><figcaption>Models: fraud model health and agent flags ready to send to data science.</figcaption></figure>
+      <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge queue screen"><img src="img/acme-queue.webp" alt="ACME Risk Control queue detail with cases waiting versus agents and a sortable case table" width="662" height="932" loading="lazy"></button><figcaption>Queue detail: workload against staffing today, with the oldest cases first.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band case" id="matchdog">
+  <div class="wrap">
+    <div class="chead"><svg viewBox="0 0 10 7" shape-rendering="crispEdges" data-sprite="dog" aria-hidden="true"></svg><h2>MatchDog adoption app</h2></div>
+    <p class="summary">A mobile flow for a small San Jose dog rescue, from browsing dogs to booking a meet, with AI compatibility matching.</p>
+    <div class="cols">
+      <div>
+        <h3>The flow</h3>
+        <ul class="list">
+          <li>Home with a Mutt of the Day spotlight.</li>
+          <li>Match quiz, then match results and a filterable directory.</li>
+          <li>Dog bio with adoption and interview scheduling one tap away.</li>
+          <li>Donate, a community feed and a learn section.</li>
+        </ul>
+        <h3>Design decisions</h3>
+        <ul class="list pk">
+          <li><b>Nudges, not rejections.</b> A poor fit reads as a gentle suggestion.</li>
+          <li><b>No price tags on dogs.</b> Sponsor thank yous live on the donate screen.</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge home screen"><img src="img/matchdog-home.webp" alt="MatchDog home with Today's Mutt and a prompt to take the AI match quiz" width="371" height="671" loading="lazy"></button><figcaption>Home with Today's Mutt</figcaption></figure>
+        <figure class="shot"><button type="button" class="zoom" aria-label="Enlarge quiz screen"><img src="img/matchdog-quiz.webp" alt="MatchDog AI match quiz, step 1: living situation" width="371" height="671" loading="lazy"></button><figcaption>AI match quiz</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band about" id="about">
+  <div class="wrap cols">
+    <div>
+      <h2 style="margin-bottom:14px">About me</h2>
+      <p>I transitioned to UX after exploring psychology. I like finding where people struggle with products and tech, then designing practical fixes.</p>
+      <p>In my free time, I love creating art in different mediums, gaming, and spending time with my corgi, Momo.</p>
+      <div class="momorow"><figure class="momo"><img src="img/momo.webp" alt="Momo, a tricolor corgi, wearing a blue corduroy cap with his tongue out" width="640" height="640" loading="lazy"></figure>
+        <div class="deco" aria-hidden="true"><svg class="d1" data-deco="heart" shape-rendering="crispEdges"></svg><svg class="d2" data-deco="pad" shape-rendering="crispEdges"></svg><svg class="d3" data-deco="brush" shape-rendering="crispEdges"></svg><svg class="d4" data-deco="heart" shape-rendering="crispEdges"></svg></div></div>
+      <div class="skills"><span>Usability testing</span><span>User interviews</span><span>Survey design</span><span>Qualitative analysis</span><span>Interaction design</span><span>Service design</span><span>Figma</span><span>Axure</span><span>IBM Carbon</span><span>Qualtrics</span></div>
+    </div>
+    <ul class="xp">
+      <li><b>Video Game Tester</b><span class="when">2026 to now</span><span class="d">Multi day playtests of pre release games: controls, onboarding, navigation and UI clarity.</span></li>
+      <li><b>UX and Operations Lead, Aju The Spa</b><span class="when">2024 to now</span><span class="d">Helps with the hiring process and creates designs for social media and ad campaigns.</span></li>
+      <li><b>Spa Receptionist, Rosewood Sand Hill</b><span class="when">2022 to 2024</span><span class="d">Trained staff and helped lead the switch to new scheduling software.</span></li>
+      <li><b>M.S. Human Factors &amp; Ergonomics (UX)</b><span class="when">2027</span><span class="d">San José State University</span></li>
+      <li><b>B.A. Psychology</b><span class="when">2022</span><span class="d">San José State University</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p style="margin-top:10px">I'm looking for UX research, human factors and UX design roles. Email is the best way to reach me.</p>
+    <div class="cta"><a class="btn" href="mailto:harreetsahota@gmail.com">harreetsahota@gmail.com</a><a class="btn alt" href="https://www.linkedin.com/in/harreet-sahota">LinkedIn</a><a class="btn alt" href="Harreet_Sahota_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+    <small>Harreet Sahota · San Jose, CA<br>Designed by me, built with help from Claude.</small>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screen"><button type="button" id="lbx">Close</button><img id="lbi" alt=""></div>
+<script>
+{
+const S={
+ heart:[".##..##.","########","########","########",".######.","..####..","...##..."],
+ plane:["....#.....","....##....","#...###...","##########","#...###...","....##....","....#....."],
+ chat:[".########.","#........#","#..#.#.#.#","#........#",".######.#.","......##..",".....#...."],
+ watch:["...##...","..####..",".#....#.","#..#...#","#..##..#","#......#",".#....#.","..####.."],
+ apple:["....#...","...#.##.",".##.##..","########","########","########",".######.","..##.##."],
+ dash:["##########","#........#","#.#......#","#.#..#...#","#.#..#.#.#","#.#..#.#.#","##########","....##....","..######.."],
+ mug:["..#..#..",".#..#...","..#..#..","######..","#....###","#....#.#","#....##.",".####..."],
+ dog:[".##......#","####.....#","##o#....#.",".#########","..########","..#.#..#.#","..#.#..#.#"]
+};
+const accent={heart:'var(--pinkdeep)',apple:'var(--forest)',dog:'var(--forest)',plane:'var(--blue)',chat:'var(--blue)',watch:'var(--pinkdeep)',dash:'var(--forest)',mug:'var(--blue)'};
+const px=(rows,fill,ox=0,oy=0,eye='var(--card)')=>rows.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${x+ox}" y="${y+oy}" width="1" height="1" fill="${c==='#'?fill:eye}"/>`).join('')).join('');
+document.querySelectorAll('[data-sprite]').forEach(el=>{const k=el.dataset.sprite;el.innerHTML=px(S[k],accent[k])});
+const D={heart:{r:S.heart,m:{'#':'var(--pinkdeep)'}},
+ pad:{r:[".##########.","###w#####w##","##www###w#w#","###w#####w##","############","####....####",".##......##."],m:{'#':'var(--blue)',w:'var(--card)'}},
+ brush:{r:[".kkkkkkkkk...","kkkkkckkkkk..","kwwwwwwwwwk..","kwwwwpwwwwk.s","kwwwpypwwwk.s","kwwwwpwwwwk.s","kwwwwgwwwwk.s","kwwwggwwwwk.s","kwwwwgwwwwk.s","kwgwwgwwgwk.s","kgwgggggwgk.s","kwwwwwwwwwk.s","kwwwwwwwwwk.t","kkkkkkkkkkk..",".kkkkkkkkk..."],m:{k:'#3a4440',c:'#ffffff',w:'#ffffff',y:'var(--sun)',p:'var(--pinkdeep)',g:'var(--forest)',s:'var(--blue)',t:'#3a4440'}}};
+document.querySelectorAll('[data-deco]').forEach(el=>{const d=D[el.dataset.deco];el.setAttribute('viewBox',`0 0 ${d.r[0].length} ${d.r.length}`);el.innerHTML=d.r.map((row,y)=>[...row].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${d.m[c]}"/>`).join('')).join('')});
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let far='';for(let x=0;x<320;x+=4){const h=Math.round(14+8*Math.sin(x/38)+5*Math.sin(x/13));far+=`<rect x="${x}" y="${80-h}" width="4" height="${h+12}"/>`}
+document.getElementById('farhills').innerHTML=far;
+let tr='';[[8,1],[22,.8],[96,1.1],[112,.8],[150,.9],[240,1],[254,1.2],[304,.9]].forEach(([x,s])=>{const h=Math.round(12*s),w=Math.round(8*s);
+ for(let i=0;i<h;i+=2){const ww=Math.max(2,Math.round(w*(i+2)/h));tr+=`<rect x="${x-ww/2|0}" y="${82-h+i}" width="${ww}" height="2" fill="${i%4?'var(--forest)':'var(--deep)'}"/>`}
+ tr+=`<rect x="${x-1}" y="82" width="2" height="4" fill="var(--deep)"/>`});
+document.getElementById('trees').innerHTML=tr;
+let nh='';for(let x=0;x<320;x+=2){const h=Math.round(8+3*Math.sin(x/22)+2*Math.sin(x/7));nh+=`<rect x="${x}" y="${92-h}" width="2" height="${h}"/>`}
+document.getElementById('nearhill').innerHTML=nh;
+const house=['.....##.....','....####....','...######...','..########..','.##########.','############','.#pppppppp#.','.#pbbpppdd#.','.#pbbpppdd#.','.#ppppppdd#.'];
+const hc={'#':'var(--pinkdeep)',p:'var(--pink)',b:'var(--sun)',d:'var(--deep)'};
+document.getElementById('house').innerHTML=house.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${196+x*2}" y="${62+y*2}" width="2" height="2" fill="${hc[c]}"/>`).join('')).join('');
+let fl='';for(let i=0;i<24;i++){const x=Math.round(rnd()*316),y=84+Math.round(rnd()*6);fl+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${rnd()>.5?'var(--pink)':'var(--cloud)'}"/>`}
+document.getElementById('flowers').innerHTML=fl;
+const st=[[222,16,1],[242,30,0],[196,8,1],[214,40,0],[248,6,0],[262,44,1],[302,18,1],[316,50,0],[132,34,0],[188,52,0],[230,58,1],[8,52,0],[60,46,1]];
+document.getElementById('stars').innerHTML=st.map(([x,y,b],i)=>`<g class="star" style="animation-delay:${(i*0.73)%4.4}s" fill="var(--star)">${b?`<rect x="${x-1}" y="${y}" width="3" height="1"/><rect x="${x}" y="${y-1}" width="1" height="3"/>`:`<rect x="${x}" y="${y}" width="1" height="1"/>`}</g>`).join('');
+
+const P=[
+ {id:'expedia',s:'plane',t:'Expedia vacation packages',d:'Usability test of booking a full trip on a student budget.',k:'Usability research'},
+ {id:'canvas',s:'chat',t:'How students use Canvas',d:'Six user interviews turned into one clear theme.',k:'User interviews'},
+ {id:'lab',s:'watch',t:'Reaction time lab study',d:'How choices and viewing angle affect speed and accuracy.',k:'Lab experiment'},
+ {id:'productivity',s:'mug',t:'Productivity games and starting work',d:'Does personalizing a cozy game help people start tasks they dread?',k:'Study design proposal'},
+ {id:'wholefoods',s:'apple',t:'Whole Foods app redesign',d:'Tested, redesigned and tested again.',k:'Research and design'},
+ {id:'acme',s:'dash',t:'ACME fraud dashboard',d:'A manager dashboard built for quick decisions.',k:'Interaction design'},
+ {id:'matchdog',s:'dog',t:'MatchDog adoption app',d:'From browsing dogs to booking a meet.',k:'Interaction design'}
+];
+document.getElementById('cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><svg viewBox="0 0 ${S[p.s][0].length} ${S[p.s].length}" shape-rendering="crispEdges" aria-hidden="true">${px(S[p.s],accent[p.s])}</svg><span class="kind">${p.k}</span><h3 style="margin:0">${p.t}</h3><p>${p.d}</p></a>`).join('');
+
+const bars=(id,rows,max,unit,hi)=>{document.getElementById(id).innerHTML=rows.map(([n,v])=>`<div class="bar"><span>${n}</span><span class="tr"><span class="fl ${hi(v,n)?'hi':''}" style="width:${v/max*100}%"></span>${id==='sus'?'<span class="mark" style="left:68%"></span>':''}</span><span class="v">${v}${unit}</span></div>`).join('')};
+bars('sus',[['P1',50],['P2',72.5],['P3',70],['P4',77.5],['P5',20],['P6',75],['Average',60.8]],100,'',v=>v<68);
+bars('rt',[['1 choice, 0°',370],['1 choice, 5°',383],['1 choice, 17°',404],['4 choices, 5°',625],['4 choices, 17°',680]],700,' ms',(v,n)=>n.startsWith('4'));
+bars('wf',[['Find deals',73.5],['Shopping list',78.5],['Checkout',226.3]],240,' s',v=>v>200);
+document.getElementById('units').innerHTML=Array.from({length:32},(_,i)=>`<i class="${i<24?'on':''}"></i>`).join('');
+document.getElementById('dgrid').innerHTML='<span class="h" style="text-align:left">Task dread</span>'+['Low','Medium','High'].map(n=>`<span class="h">${n}</span>`).join('')+[['No game',''],['Default game','d'],['Customized game','p']].map(([n,c])=>`<span>${n}</span>`+[0,1,2].map(i=>`<span class="c ${c}${c==='p'&&i===2?' hi':''}"></span>`).join('')).join('');
+document.getElementById('groups').innerHTML=['Low','Medium','High'].map(g=>`<div>${g}<div class="units">${'<i class="on"></i>'.repeat(9)}</div></div>`).join('');
+const G=[['Central, used across devices',[['Uses Canvas daily',[1,2,3,4,6]],['Switches phone and laptop',[2,3,4,6]]]],
+ ['Basics work, integration lags',[['Core features work well',[2,3,4,5,6]],['Uses outside apps',[1,2,6]]]],
+ ['Inconsistent design',[['Layout differs by class',[2,3,5]],['Confused by group tools',[1,2,3,4,5]]]]];
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let last=null;
+const close=()=>{lb.classList.remove('open');if(last)last.focus()};
+document.querySelectorAll('.zoom').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;last=b;lb.classList.add('open');document.getElementById('lbx').focus()}));
+lb.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+document.getElementById('pgrid').innerHTML='<span></span>'+[1,2,3,4,5,6].map(n=>`<span class="h">P${n}</span>`).join('')+G.map(([g,rows])=>`<span class="grp">${g}</span>`+rows.map(([n,ps])=>`<span>${n}</span>`+[1,2,3,4,5,6].map(p=>`<span class="c ${ps.includes(p)?'on':''}"></span>`).join('')).join('')).join('');
+}
+</script>
+</body>
+</html>

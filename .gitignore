@@ -1,0 +1,15 @@
+# Mac and Windows system files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+
+# Drafts and source files you don't want online
+drafts/
+*.psd
+*.fig
+*.zip
