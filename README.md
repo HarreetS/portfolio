@@ -2,7 +2,7 @@
 
 My UX research and design portfolio: usability studies, user interviews, lab experiments, a study design proposal, and interaction design projects from my M.S. in Human Factors and Ergonomics (UX concentration) at San José State University.
 
-**Live site:** https://YOUR-USERNAME.github.io
+**Live site:** https://harreets.github.io/portfolio/
 
 ## What's in this folder
 
